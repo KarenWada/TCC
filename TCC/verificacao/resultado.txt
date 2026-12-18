@@ -1,0 +1,8 @@
+Permutacoes: 3628800
+Factiveis: 3628800
+Otimas: 1
+OFV: 6830
+Retorno: 29065
+Rota: 0 3 9 5 10 8 1 6 7 4 2 0
+N3 (chaves salvas): 6830
+N4 (chaves salvas): 6830

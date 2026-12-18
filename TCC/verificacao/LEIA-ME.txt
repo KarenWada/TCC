@@ -1,0 +1,9 @@
+Conferência complementar de Instance_L_10_01.txt
+
+No Linux ou WSL, com g++ instalado, execute na pasta TCC/verificacao
+bash testar.sh
+
+O primeiro programa enumera as 10! sequências dos clientes 1 a 10. Começa em 0, sem espera, inclui serviços no relógio e só deslocamentos no custo, usa o intervalo da partida e exige retorno a 0 antes de 54000 s. O arquivo resultado.txt registra a saída obtida.
+
+O segundo programa chama separadamente os decoders N3 e N4 fornecidos. Usa apenas o campo rk de TSol. As chaves foram extraídas do registro dessa instância nos arquivos Solutions_RKO_N3.txt e Solutions_RKO(3).txt, respectivamente. A associação do segundo arquivo ao N4 foi conferida pelos valores das 225 instâncias da planilha. As chaves têm três casas decimais. A reexecução confirma o custo devolvido para essas chaves. Não recupera os vetores em precisão integral nem certifica a rota originalmente percorrida. O teste não executa o RKO completo, não resolve os modelos inteiros e não abrange as demais instâncias.
+

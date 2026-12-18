@@ -1,0 +1,26 @@
+\begin{tcolorbox}[
+    colback=black!3,
+    colframe=black!35,
+    boxrule=0.4pt,
+    arc=0pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    before skip=5pt,
+    after skip=5pt
+]
+\footnotesize
+\setlength{\parskip}{1pt}
+\setlength{\parindent}{0pt}
+\setlength{\baselineskip}{10pt}
+
+\textbf{Ideia de estratégia para o decoder:}
+
+Uma possível abordagem consiste em construir uma rota inicial cordenando os clientes pelos valores crescentes das random keys. Em seguida, pode-se aplicar uma busca local baseada em movimentos 2-opt para melhorar essa rota.
+
+Como os tempos de viagem dependem do instante de partida, cada rota candidata deve ser avaliada por meio de uma simulação temporal completa, considerando os tempos de serviço e os intervalos de viagem.
+
+Utilize essa ideia como referência para  desenvolver o decoder, definindo os detalhes de implementação que considerar adequados.
+
+\end{tcolorbox}

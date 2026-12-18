@@ -1,102 +1,55 @@
-# RKO - Random-Key Optimizer v2.0
-This is the second version of the RKO framework in C++.
+# Geração de decoders para o TDTSP com o Random-Key Optimizer
 
-This is an implementation of the RKO to solve combinatorial optimization problems. The code was prepared for Unix and Windows systems. However, the openMP paradigm needs to be enabled.
+Trabalho de conclusão de curso de Karen Wada, Ciência da Computação, UNIFESP.
 
-This algorithm's C++ code has been designed to be easy to reuse. Users can only implement specific functions (read and decoder in Problem.h). 
+O trabalho compara quatro níveis de instruções fornecidas ao Gemini 2.5 Pro para gerar decoders em C++ para o Problema do Caixeiro Viajante Dependente do Tempo. O estudo usa o [RKO v2.0](https://github.com/RKO-solver/RKO_Cpp_v2.0). A documentação do framework está em [README_RKO.md](README_RKO.md).
 
-Here, we have the RKO version 2.0.1 code. RKO is constantly improving based on users’ feedback. 
+## Versões e materiais
 
-![RKO_pipeline](https://github.com/user-attachments/assets/bb26650b-b5f0-4fc7-9cb1-55f5ca8b6132)
+| Nível | Versão analisada | Data | Informação acrescentada |
+|---|---|---|---|
+| N1 | [N1_V1](Experimentos_TDTSP/Nivel_1/N1_V1.h) | 16/10/2026 | Descrição básica e integração com o RKO |
+| N2 | [N2_V1](Experimentos_TDTSP/Nivel_2/N2_V1.h) | 16/10/2026 | Definição do problema e função objetivo |
+| N3 | [N3_V1](Experimentos_TDTSP/Nivel_3/N3_V1.h) | 16/10/2026 | Estrutura das instâncias |
+| N4 | [N4](Experimentos_TDTSP/Nivel_4/N4_V1.h) | 17/10/2026 | Busca local 2-opt |
 
+Os [trechos dos prompts](TCC/prompts) transcritos no TCC são cumulativos. O [Problem.h de referência](TCC/base/Problem.h) contém o exemplo da mochila usado nos quatro níveis. O [arquivo de descrição das instâncias](TCC/base/readme.txt) foi fornecido a partir do N3. As conversas completas não foram preservadas.
 
-## References
+A avaliação inicial considerou um decoder por nível. N1 e N2 apresentaram inconsistências. N3 e N4 foram selecionados para a comparação nas 225 instâncias.
 
-When using this algorithm in academic studies, please refer to the following work:
+## Dados da comparação principal
 
-[1] Chaves, A.A., Resende, M.G.C., Schuetz, M.J.A.,  Brubaker, J.K., Katzgraber, H.G., Arruda, E.F., Silva, R.M.A. 
-A Random-Key Optimizer for Combinatorial Optimization. Journal of Heuristics, v. 31, n. 4, p. 32, 2025.
+Foram realizadas cinco execuções por instância, com limite de um segundo por cliente. A configuração completa usa dez métodos em paralelo e os testes individuais usam uma thread por método.
 
-DOI
-https://doi.org/10.1007/s10732-025-09568-z
+- [Instâncias](Instances/KP) e resultados do RKO completo em 225 instâncias para [N3](Experimentos_TDTSP/Nivel_3/Resultados) e [N4](Experimentos_TDTSP/Nivel_4/Resultados/N4_V1).
+- Resultados individuais em 30 instâncias para [N3](Experimentos_TDTSP/Comparacao_MH/N3) e [N4](Experimentos_TDTSP/Comparacao_N4_MH/N4).
 
-Available here in technical report form: 
-https://doi.org/10.48550/arXiv.2411.04293
+## Seleção do decoder
 
-## Scope
+Para consultar os resultados do TCC, use os links acima. A pasta `Results` é a saída de trabalho do framework. Os scripts de análise e validação leem os arquivos de `Experimentos_TDTSP`.
 
-This code has been designed to solve the Knapsack Problem (KP). To solve other problems, users only need to configure the Problem.h file.
+Para compilar o N4 em uma cópia de trabalho, execute a partir da raiz do projeto. O primeiro comando substitui o arquivo de implementação nessa cópia.
 
+```bash
+cp Experimentos_TDTSP/Nivel_4/N4_V1.h Program/src/Problem/Problem.h
+cd Program
+make clean && make
+```
 
-## Running the algorithm
+Para o N3, use o arquivo da tabela correspondente. Antes de realizar novas execuções, confira os caminhos de saída dos scripts e preserve os resultados já registrados.
 
-* Enter the Program directory: `cd Program`
-* Run the make command: `make rebuild`
-* Run the RKO: `./runRKO ../Instances/KP/kp50.txt T`, where T is the maximum running time (in seconds)
-* In Windows: runRKO.exe ../Instances/KP/kp50.txt T
+## Conferir os resultados salvos
 
-* Or compile via terminal: `g++ -std=c++20 -o runRKO main.cpp -O3 -fopenmp`
+Execute a partir da raiz em Linux ou WSL, com Python 3.12 e g++ disponíveis. A análise utiliza os arquivos existentes e dispensa uma nova execução do otimizador.
 
+```bash
+python3 -m pip install -r TCC/requirements.txt
+python3 TCC/analisar.py
+bash TCC/verificacao/testar.sh
+python3 TCC/validacao/validar.py
+python3 TCC/validacao/validar.py --controle
+```
 
-## Code structure
+O script de análise foi elaborado na revisão do trabalho. Calcula as melhorias médias e os testes de Wilcoxon, Friedman e Nemenyi. O teste de Wilcoxon exclui diferenças nulas. Os notebooks originais em Experimentos_TDTSP usam caminhos do Google Colab. Para reproduzir os gráficos, algumas células dependem de arquivos externos ausentes, incluindo os scripts de performance profiles.
 
-The code structure is documented in [1] and organized in the following manner:
-
-* **SPECIFIC_CODE:**
-    * **Problem.h**: Contains data structure of the problem, the read data function, and the decoder.
-
-* **GENERAL_CODE:**
-    * **/MH**: Contains all of the metaheuristic (MH) algorithm's mechanisms.
-    * **/Main**: Contains the main function to start the algorithm and stores the shared variables.
-    * **Data.h**: Represents the data structures.
-    * **Output.h**: Stores the output functions, including the best solution found and statistical analysis of the MH.
-
-## File config_tests.conf is the configuration of the RKO test
-
-* Metaheuristics in the RKO, each line is executed in a separate thread 
-    * SA
-    * ILS
-    * VNS
-    * BRKGA
-    * BRKGA-CS
-    * PSO
-    * GA
-    * LNS
-    * GRASP
-    * IPR
-
-* defines the maximum number of runs
-    * MAXRUNS 1
-
-* defines the execution mode (0 for test mode or 1 for debug mode)
-    * debug 1
-
-* defines the parameter configuration mode (0 for offline tuning, 1 for online configuration using Q-Learning)
-    * control 1
-
-* local search strategy (1 for first improvement, 2 for best improvement)
-    * strategy 1
-
-* strategy to restart the search process (percentage of the maximum time at which the restart is triggered)
-    * restart 1
-
-* size of the elite pool solution
-    * sizePool 10
-
-Users need to create a folder named "Instances/ProblemName", where the instances must be; users also need to create a folder named "Results", where the results files are written.
-
-## File Parameters
-
-Users can choose two parameter settings: parameter tuning (option 0) and parameter control (option 1). 
- - For parameter tuning, users must inform the static configuration of each parameter in ParametersOffline.txt.
- - For parameter control, users must inform a set of possible values for each parameter in ParametersOnline.txt. We use the Q-Learning method to learn the best configuration for each metaheuristic during the search process.
-
-## OpenMP
-
-The code was implemented to run in parallel using the OpenMP directive. In this setup, #MH threads are required for each run. Each thread executes a different metaheuristic. The threads run independently, and information about the best solutions is shared through a solution pool.
-
-## Object-oriented C++
-
-An object-oriented C++ version of RKO has been recently developed by Johnny Dutra. The project was created from a fork of this repository and is available at the following link:
-
-https://github.com/dutrajy/librko
+A [verificação inicial](TCC/verificacao) enumera as rotas da instância L_10_01. A [validação complementar](TCC/validacao/LEIA-ME.txt) reconstrói rotas a partir das chaves armazenadas com três casas decimais. O arredondamento pode alterar a ordem dos clientes. Os dois últimos comandos atualizam os CSVs de conferência. O controle usa a semente 42 para desempate. O cálculo indireto do horizonte pressupõe que o custo registrado esteja correto e que cada cliente tenha sido atendido uma vez.

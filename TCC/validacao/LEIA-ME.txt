@@ -1,0 +1,14 @@
+Conferência complementar de N3 e N4 no TDTSP
+Uso local. Em Linux/WSL com Python 3.12 e g++, abra a pasta TCC/validacao e execute
+python3 validar.py
+python3 validar.py --controle
+
+O programa compila cópias temporárias dos decoders, acrescentando a impressão da ordem final dos clientes. A avaliação independente em Python lê os dados brutos, exige a permutação dos clientes e refaz o percurso desde o instante zero, incluindo serviço no relógio e apenas viagens no custo. O retorno deve preceder o limite. Se uma partida já estiver fora do horizonte, custo independente e retorno ficam vazios. Nesse caso custo_confere=False indica avaliação inviável. O programa interrompe a execução em caso de permutação inválida.
+
+conferencia.csv — um vetor salvo por instância e decoder, com três decimais. Dos 225 casos de N3, 225 respeitaram o horizonte e coincidiram com o avaliador. No N4, 221 de 225 passaram e quatro saíram do horizonte (L_100_05, M_104_01, M_104_04 e S_104_01). Em 99 casos do N3 e 127 do N4 o custo independente coincidiu também com o registro histórico. Isso não comprova identidade da sequência original. Todas as discrepâncias com o registro ocorreram com chaves repetidas. A perda de precisão é uma explicação possível. A compilação pode afetar a ordem de empates no N4.
+
+controle.csv — teste adicional com outras entradas. Desempate pseudoaleatório dos valores gravados iguais (semente 42), seguido de atribuição de chaves distintas por posição. N3 teve 225 rotas dentro do horizonte e N4 teve 220. Todos os custos das rotas dentro do horizonte coincidiram com o avaliador. As chaves de controle não recuperam as originais. Os decoders não rejeitam o excesso de horizonte. Não somar as duas amostras para estimar taxa de acertos dos experimentos originais.
+
+horizonte_indireto.csv — nas 2.250 execuções registradas, a soma do custo salvo e dos serviços fica abaixo do horizonte. Esse cálculo pressupõe visita única, partida no instante zero, ausência de espera e custo correto, incluindo retorno. Não valida as sequências originais.
+
+Os resultados dependem dos arquivos fornecidos e não constituem prova de otimalidade. Para conferir as rotas históricas cuja reconstrução falhou, procurar as sequências finais ou as chaves com precisão integral e a mesma implementação de ordenação. Uma nova execução pode testar o código, mas não recuperar a execução antiga.
